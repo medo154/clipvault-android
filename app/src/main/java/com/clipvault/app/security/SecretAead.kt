@@ -2,9 +2,9 @@ package com.clipvault.app.security
 
 import android.content.Context
 import com.google.crypto.tink.Aead
+import com.google.crypto.tink.KeyTemplates
 import com.google.crypto.tink.RegistryConfiguration
 import com.google.crypto.tink.aead.AeadConfig
-import com.google.crypto.tink.aead.PredefinedAeadParameters
 import com.google.crypto.tink.integration.android.AndroidKeysetManager
 import java.security.KeyStore
 
@@ -51,7 +51,7 @@ class TinkAndroidSecretAead(
             ensureTinkRegistered()
             val handle = AndroidKeysetManager.Builder()
                 .withSharedPref(context.applicationContext, KEYSET_NAME, KEYSET_PREFS)
-                .withKeyTemplate(PredefinedAeadParameters.AES256_GCM)
+                .withKeyTemplate(KeyTemplates.get("AES256_GCM"))
                 .withMasterKeyUri(MASTER_KEY_URI)
                 .build()
                 .keysetHandle

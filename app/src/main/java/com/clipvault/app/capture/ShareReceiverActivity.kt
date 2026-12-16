@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Parcelable
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -188,7 +189,7 @@ class ShareReceiverActivity : AppCompatActivity() {
     }
 
     @Suppress("DEPRECATION")
-    private inline fun <reified T> Intent.getParcelableExtraCompat(name: String): T? =
+    private inline fun <reified T : Parcelable> Intent.getParcelableExtraCompat(name: String): T? =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             getParcelableExtra(name, T::class.java)
         } else {
@@ -196,7 +197,7 @@ class ShareReceiverActivity : AppCompatActivity() {
         }
 
     @Suppress("DEPRECATION")
-    private inline fun <reified T> Intent.getParcelableArrayListExtraCompat(name: String): ArrayList<T>? =
+    private inline fun <reified T : Parcelable> Intent.getParcelableArrayListExtraCompat(name: String): ArrayList<T>? =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             getParcelableArrayListExtra(name, T::class.java)
         } else {
