@@ -28,7 +28,7 @@ class CaptureEntryPointsTest {
     fun quickCaptureFinishesImmediatelyWhenKeyguardLocked() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val keyguard = context.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
-        shadowOf(keyguard).setIsKeyguardLocked(true)
+        shadowOf(keyguard).setKeyguardLocked(true)
 
         val controller = Robolectric.buildActivity(QuickCaptureActivity::class.java).create()
         assertTrue(controller.get().isFinishing)
