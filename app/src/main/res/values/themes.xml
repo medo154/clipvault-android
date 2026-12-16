@@ -1,0 +1,18 @@
+<resources>
+    <style name="Theme.ClipVault" parent="Theme.AppCompat.DayNight.NoActionBar" />
+
+    <style name="Theme.ClipVault.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#F8FAFC</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_clipvault_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.ClipVault</item>
+    </style>
+
+    <style name="Theme.ClipVault.Translucent" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.ClipVault.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#0F1419</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_clipvault_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.ClipVault</item>
+    </style>
+</resources>
