@@ -9,6 +9,7 @@ import com.clipvault.app.ClipVaultApp
 import com.clipvault.app.data.local.ClipCategory
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -35,9 +36,10 @@ class CaptureEntryPointsTest {
     }
 
     @Test
-    fun shareReceiverIgnoresUntrustedReferrerAndSavesFallbackTextWhenImageFails() {
+    fun shareReceiverIgnoresUntrustedReferrerAndSavesFallbackTextWhenImageFails() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val app = context.applicationContext as ClipVaultApp
+        app.userPreferences.setFilterSensitivePatterns(true)
 
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "image/png"
@@ -47,9 +49,12 @@ class CaptureEntryPointsTest {
         }
 
         val controller = Robolectric.buildActivity(ShareReceiverActivity::class.java, intent).create()
+
+        val clips = withTimeout(5_000L) {
+            app.clipRepository.observeClipSummaries(null, "").first { it.isNotEmpty() }
+        }
         ShadowLooper.runUiThreadTasksIncludingDelayedTasks()
 
-        val clips = runBlocking { app.clipRepository.observeClipSummaries(null, "").first() }
         assertEquals(1, clips.size)
         assertEquals(ClipCategory.LINK, clips.first().category)
         // Spoofed EXTRA_REFERRER must never be accepted as verified sourceApp

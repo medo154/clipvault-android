@@ -60,6 +60,12 @@ class ClipRepositoryTest {
             .build()
         dao = database.clipDao()
         prefs = UserPreferences(context)
+        kotlinx.coroutines.runBlocking {
+            prefs.setFilterSensitivePatterns(true)
+            prefs.setAutoSyncUnattributedText(false)
+            prefs.setRequireApprovalForUnattributedImages(true)
+            prefs.setExcludedPackages(com.clipvault.app.data.preferences.UserSettings.DEFAULT_EXCLUDED_PACKAGES)
+        }
         webpDir = File(context.cacheDir, "test_clips_webp_${System.nanoTime()}").apply { mkdirs() }
         stagingDir = File(context.cacheDir, "test_staging_${System.nanoTime()}").apply { mkdirs() }
         clock = MutableClock(Instant.parse("2026-12-16T10:00:00Z"))

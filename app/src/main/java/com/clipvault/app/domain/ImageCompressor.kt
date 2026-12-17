@@ -87,7 +87,7 @@ object ImageCompressor {
             val w = boundsOpts.outWidth
             val h = boundsOpts.outHeight
             val mime = boundsOpts.outMimeType
-            if (mime?.startsWith("image/", ignoreCase = true) != true ||
+            if ((mime != null && !mime.startsWith("image/", ignoreCase = true)) ||
                 w <= 0 || h <= 0 ||
                 w > MAX_INPUT_DIM_PX || h > MAX_INPUT_DIM_PX ||
                 (w.toLong() * h.toLong()) > MAX_HEADER_PIXELS

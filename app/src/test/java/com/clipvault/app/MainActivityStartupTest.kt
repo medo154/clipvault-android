@@ -3,7 +3,6 @@ package com.clipvault.app
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.test.core.app.ApplicationProvider
 import com.clipvault.app.data.preferences.AppLanguage
@@ -35,13 +34,17 @@ class MainActivityStartupTest {
 
     @Test
     fun resolvesRegionalArabicAndEnglishTagsCorrectly() {
-        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("ar-EG"))
-        assertEquals(AppLanguage.ARABIC, MainActivity.resolveAppLanguage())
-
-        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("en-US"))
-        assertEquals(AppLanguage.ENGLISH, MainActivity.resolveAppLanguage())
-
-        AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
-        assertEquals(AppLanguage.SYSTEM, MainActivity.resolveAppLanguage())
+        assertEquals(
+            AppLanguage.ARABIC,
+            MainActivity.resolveAppLanguage(LocaleListCompat.forLanguageTags("ar-EG"))
+        )
+        assertEquals(
+            AppLanguage.ENGLISH,
+            MainActivity.resolveAppLanguage(LocaleListCompat.forLanguageTags("en-US"))
+        )
+        assertEquals(
+            AppLanguage.SYSTEM,
+            MainActivity.resolveAppLanguage(LocaleListCompat.getEmptyLocaleList())
+        )
     }
 }

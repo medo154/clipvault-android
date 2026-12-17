@@ -39,6 +39,12 @@ class UserPreferencesTest {
         assertFalse(loaded.filterSensitivePatterns)
         assertTrue(loaded.excludedPackages.contains("com.example.custombank"))
 
+        // Restore defaults so singleton DataStore never leaks state into subsequent test classes
+        prefs.setThemeMode(ThemeMode.SYSTEM)
+        prefs.setQuickCaptureNotificationEnabled(false)
+        prefs.setWifiOnlySync(true)
+        prefs.setFilterSensitivePatterns(true)
+        prefs.setExcludedPackages(UserSettings.DEFAULT_EXCLUDED_PACKAGES)
         prefs.purgeLegacyKeys()
     }
 

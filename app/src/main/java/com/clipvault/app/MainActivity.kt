@@ -259,8 +259,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
-        fun resolveAppLanguage(): AppLanguage {
-            val tag = AppCompatDelegate.getApplicationLocales()[0]?.language?.lowercase()
+        fun resolveAppLanguage(
+            locales: LocaleListCompat = AppCompatDelegate.getApplicationLocales()
+        ): AppLanguage {
+            val tag = locales[0]?.language?.lowercase()
             return when (tag) {
                 "ar" -> AppLanguage.ARABIC
                 "en" -> AppLanguage.ENGLISH
